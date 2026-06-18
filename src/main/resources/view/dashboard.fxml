@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20"
+      alignment="CENTER"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.budget.controller.DashboardController">
+
+    <!-- Title -->
+    <Label text="Home Budget Dashboard"
+           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <!-- Action Buttons -->
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Add Income" onAction="#addIncome"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+
+        <Button text="Add Expense" onAction="#addExpense"
+                style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Balance Section -->
+    <Label fx:id="totalLabel"
+           text="Total Balance: 0"
+           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: green;"/>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Show Monthly"
+                onAction="#showMonthly"
+                prefWidth="140"/>
+
+        <Button text="Show Weekly"
+                onAction="#showWeekly"
+                prefWidth="140"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Expense Categories -->
+    <Label text="Quick Expense Categories"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <TilePane prefColumns="3"
+              hgap="15"
+              vgap="15">
+
+        <Button text="Grocery" onAction="#expenseGrocery" style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+        <Button text="Bills" onAction="#expenseBills" style="-fx-background-color: #9C27B0; -fx-text-fill: white;"/>
+        <Button text="Fees" onAction="#expenseFees" style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+        <Button text="Fruits" onAction="#expenseFruits" style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+        <Button text="Medical" onAction="#expenseMedical" style="-fx-background-color: #E91E63; -fx-text-fill: white;"/>
+
+    </TilePane>
+
+    <Separator/>
+
+    <!-- Income Categories -->
+    <Label text="Quick Income Sources"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <TilePane prefColumns="3"
+              hgap="15"
+              vgap="15">
+
+        <Button text="Salary" onAction="#incomeSalary" style="-fx-background-color: #2E7D32; -fx-text-fill: white;"/>
+        <Button text="Business" onAction="#incomeBusiness" style="-fx-background-color: #1E88E5; -fx-text-fill: white;"/>
+        <Button text="Loans" onAction="#incomeLoans"/>
+
+    </TilePane>
+
+    <Button text="Monthly History" onAction="#showMonthlyHistory"/>
+    <Button text="Weekly History" onAction="#showWeeklyHistory"/>
+    <Button text="Annual Report" onAction="#showAnnualReport"/>
+
+
+</VBox>
